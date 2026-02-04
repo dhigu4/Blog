@@ -1,0 +1,27 @@
+# ─── Backend ────────────────────────────────────────────
+# Uses Netlify Identity + Git Gateway for authentication.
+# Change 'branch' if your default branch is not 'main'.
+backend:
+  name: git-gateway
+  branch: main
+
+# ─── Media ──────────────────────────────────────────────
+# Uploaded images end up in public/uploads and are served at /uploads
+media_folder: public/uploads
+public_folder: /uploads
+
+# ─── Collections ────────────────────────────────────────
+collections:
+  - name: blog
+    label: Blog Posts
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    format: md
+    fields:
+      - { label: "Title",       name: "title",       widget: "string",   required: true }
+      - { label: "Date",        name: "date",        widget: "datetime", default: "", required: true }
+      - { label: "Description", name: "description", widget: "string",  required: true }
+      - { label: "Draft",       name: "draft",       widget: "boolean", default: false }
+      - { label: "Tags",        name: "tags",        widget: "list",    default: [], summary: "{{this}}" }
+      - { label: "Body",        name: "body",        widget: "markdown" }

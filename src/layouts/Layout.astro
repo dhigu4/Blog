@@ -1,0 +1,155 @@
+---
+import type { MarkdownInstance } from 'astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'My Blog', description = 'A personal blog' } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home',    href: '/' },
+  { label: 'About',   href: '/about' },
+  { label: 'Blog',    href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style is:global>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg:      #fafafa;
+      --color-text:    #1a1a1a;
+      --color-muted:   #6b7280;
+      --color-accent:  #2563eb;
+      --color-border:  #e5e7eb;
+      --max-width:     720px;
+      --font:          "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      font-family:     var(--font);
+      background-color: var(--color-bg);
+      color:           var(--color-text);
+      line-height:     1.7;
+      min-height:      100vh;
+      display:         flex;
+      flex-direction:  column;
+    }
+
+    a {
+      color:           var(--color-accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Header / Nav ── */
+    header {
+      border-bottom: 1px solid var(--color-border);
+      padding:       1rem 1.5rem;
+      background:    #fff;
+    }
+    nav {
+      max-width:     var(--max-width);
+      margin:        0 auto;
+      display:       flex;
+      align-items:   center;
+      justify-content: space-between;
+      flex-wrap:     wrap;
+      gap:           0.75rem;
+    }
+    .nav-brand {
+      font-size:     1.25rem;
+      font-weight:   700;
+      color:         var(--color-text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display:       flex;
+      gap:           1.5rem;
+      list-style:    none;
+    }
+    .nav-links a {
+      color:         var(--color-text);
+      font-weight:   500;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color:         var(--color-accent);
+      text-decoration: none;
+    }
+    .nav-links a.active {
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 2px;
+    }
+
+    /* ── Main ── */
+    main {
+      flex:          1;
+      max-width:     var(--max-width);
+      margin:        0 auto;
+      padding:       3rem 1.5rem;
+      width:         100%;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top:    1px solid var(--color-border);
+      background:    #fff;
+      padding:       1.5rem;
+      text-align:    center;
+      color:         var(--color-muted);
+      font-size:     0.875rem;
+    }
+    footer a {
+      color: var(--color-muted);
+    }
+    footer a:hover {
+      color: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="nav-brand" href="/">My Blog</a>
+    <ul class="nav-links">
+      {navLinks.map(({ label, href }) => (
+        <li>
+          <a href={href} class={currentPath === href || (href === '/blog' && currentPath.startsWith('/blog')) ? 'active' : ''}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <slot />
+</main>
+
+<footer>
+  <p>&copy; {new Date().getFullYear()} My Blog &mdash; All rights reserved</p>
+</footer>
+
+</body>
+</html>

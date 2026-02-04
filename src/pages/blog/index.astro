@@ -1,0 +1,29 @@
+---
+import Layout  from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => new Date(b.data.date) - new Date(a.data.date));
+---
+
+<Layout title="Blog | My Blog" description="All blog posts">
+
+  <h1>Blog</h1>
+
+  {posts.length === 0 && <p style="color: var(--color-muted);">No posts yet — check back soon.</p>}
+
+  <ul style="list-style: none; margin-top: 1.5rem;">
+    {posts.map((post) => (
+      <li style="border-bottom: 1px solid var(--color-border); padding: 1.25rem 0;">
+        <a href={`/blog/${post.slug}`} style="font-size: 1.15rem; font-weight: 600; color: var(--color-text);">
+          {post.data.title}
+        </a>
+        <p style="color: var(--color-muted); font-size: 0.875rem; margin-top: 0.25rem;">
+          {new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </p>
+        <p style="margin-top: 0.4rem; color: var(--color-text);">{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+
+</Layout>
